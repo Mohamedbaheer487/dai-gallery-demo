@@ -1,7 +1,7 @@
 /* On your wall: real paintings photographed at the gallery, hung at true scale on a real room photo, with wall colour and picture light. */
 window.FEATURE = (() => {
- // [title, crop, width/height ratio, ready sizes in cm wide]
- const A = { market: [['The market', 'السوق'], 'a-market.jpg', [60, 80, 110]], barber: [['The barber', 'الحلاق'], 'a-barber.jpg', [50, 70, 95]], village: [['Village landscape', 'منظر ريفي'], 'a-village.jpg', [60, 90, 120]], boat: [['Woman and boat', 'امرأة وقارب'], 'a-boat.jpg', [80, 110, 150]] };
+ // [title, crop, sizes in cm wide, height/width]
+ const A = { market: [['The market', 'السوق'], 'a-market.jpg', [60, 80, 110], 1.1800], barber: [['The barber', 'الحلاق'], 'a-barber.jpg', [50, 70, 95], 1.4125], village: [['Village landscape', 'منظر ريفي'], 'a-village.jpg', [60, 90, 120], 0.8065], boat: [['Woman and boat', 'امرأة وقارب'], 'a-boat.jpg', [80, 110, 150], 0.7368] };
  const W = { w: ['Gallery white', 'أبيض', '#ffffff'], s: ['Sand', 'رملي', '#e8d9bd'], g: ['Sage', 'مريمية', '#b9c7b2'], b: ['Deep blue', 'أزرق داكن', '#6f86a3'], t: ['Terracotta', 'طوبي', '#d59a7d'] };
  const ROOM = 420; // cm of wall seen across the photo
  return KIT.feat({
@@ -13,8 +13,8 @@ window.FEATURE = (() => {
    <div class="k-card">${k.form({ day: ['See it at the gallery on', 'شاهدها في الجاليري يوم'], times: ['11:30', '13:00', '15:00', '17:00', '19:00'], btn: ['Ask about this work', 'اسأل عن هذا العمل'] })}</div></div>`,
   draw: k => {
    const a = A[k.st.art], i = 'sml'.indexOf(k.st.size), cm = a[2][i], el = k.$('#daA'), im = el.firstElementChild;
-   im.onload = () => { k.$('#daC').textContent = `${cm} × ${Math.round(cm * im.naturalHeight / im.naturalWidth)} cm`; };
-   if (!im.src.endsWith(a[1])) im.src = 'media/' + a[1]; else im.onload();
+   k.$('#daC').textContent = `${cm} × ${Math.round(cm * a[3])} cm`;
+   if (!im.src.endsWith(a[1])) im.src = 'media/' + a[1];
    el.style.width = cm / ROOM * 100 + '%'; k.$('#daW').style.background = W[k.st.wall][2]; k.$('#daR').classList.toggle('eve', k.st.light === 'eve');
   },
   bind: k => { const R = k.$('#daR'), el = k.$('#daA'); let on = false; el.onpointerdown = e => { on = true; el.setPointerCapture(e.pointerId); e.preventDefault(); }; el.onpointermove = e => { if (!on) return; const r = R.getBoundingClientRect(), x = Math.max(12, Math.min(50, (e.clientX - r.left) / r.width * 100)), y = Math.max(24, Math.min(68, (e.clientY - r.top) / r.height * 100)); el.style.left = x + '%'; el.style.top = y + '%'; R.style.setProperty('--px', x + '%'); R.style.setProperty('--py', y + '%'); }; el.onpointerup = el.onpointercancel = () => on = false; },
