@@ -1,0 +1,17 @@
+/* Dai - gallery white walls, black type, one brick red from the villa */
+:root{--scheme:light;--bg:#fbfbfa;--bg2:#f1f1ef;--card:#ffffff;--line:rgba(0,0,0,.1);--line2:rgba(0,0,0,.22);--tx:#141414;--tx2:#3b3b3a;--mut:#73736f;--acc:#a8341f;--acc2:#a8341f;--accTx:#fff;--btn:#141414;--in:#fff;--glow:transparent;--disp:'Instrument Serif',serif;--dispAr:'Noto Naskh Arabic',serif;--dispW:400;--r:0px;--rb:0px;--bqShade:rgba(10,10,10,.5)}
+html[lang=en] h1,html[lang=en] h2{letter-spacing:-.035em;line-height:.95}em{font-style:italic}html[lang=ar] em{font-style:normal}html[lang=ar] h1{line-height:1.25}
+html[lang=en] .head h2{font-size:clamp(38px,5vw,76px)}
+.brand img{border-radius:0}.brand b{font-size:30px!important}
+.stats b{color:var(--tx)!important;font-weight:400!important;font-size:40px!important}
+.marquee{background:#141414;border:0}.mq div{color:#fff;font-family:var(--disp);font-size:26px;letter-spacing:-.01em;text-transform:none}html[lang=ar] .mq div{font-family:var(--dispAr);font-size:20px}.mq i{color:#e0674f}
+.g-film .wall figure{border:0;background:none}.wall figcaption{border-radius:0;background:#fff;color:#141414}
+.foot{background:#141414;color:#fff}.foot .brand small,.foot .soc{color:#bbb}.foot .call{color:#ff9b85}.demo{color:#8c8c8c}.foot .brand img{filter:none}
+.da-r{aspect-ratio:3/2;background:#ddd;user-select:none}
+.da-w{position:absolute;inset:0;mix-blend-mode:multiply;-webkit-mask:url(media/room-mask.png) center/100% 100%;mask:url(media/room-mask.png) center/100% 100%;transition:background .5s;pointer-events:none}
+.da-a{position:absolute;left:28%;top:43%;transform:translate(-50%,-50%);cursor:grab;touch-action:none;transition:width .45s cubic-bezier(.2,.7,.2,1);box-shadow:0 2px 3px rgba(0,0,0,.35),7px 16px 26px -4px rgba(0,0,0,.38)}.da-a:active{cursor:grabbing}.da-a img{width:100%;pointer-events:none}
+.da-n{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .8s;background:radial-gradient(ellipse 30% 46% at var(--px,28%) calc(var(--py,43%) + 2%),rgba(255,214,150,.12),rgba(14,14,30,.72) 100%)}.eve .da-n{opacity:1}
+.da-c{position:absolute;bottom:14px;inset-inline-end:14px;background:#fff;color:#141414;padding:6px 12px;font-size:13px;font-weight:600}
+.da-g{grid-template-columns:1.1fr 1fr 1fr;margin-top:20px}.da-t{grid-template-columns:1fr 1fr}
+@media (max-width:1000px){.da-g{grid-template-columns:1fr}}
+@media (max-width:600px){.da-r{margin:0 -18px}.da-t{grid-template-columns:repeat(4,1fr)!important}}
